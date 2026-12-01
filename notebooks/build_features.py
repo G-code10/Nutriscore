@@ -25,7 +25,11 @@ COLS = [
     'fiber_100g', 
     'proteins_100g',
     'salt_100g', 
-    'food_group'
+    'food_group',
+    "nutriscore_score", # Ajout des 4 dernières colonnes pour la prédiction
+    "nova_group",
+    "additives_n",
+    "completeness",
 ]
 
 NUTRIENTS = [

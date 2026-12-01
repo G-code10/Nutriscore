@@ -17,6 +17,10 @@ COLUMNS = [
     "countries_tags",
     "nutriscore_grade",
     "nutriments",
+    "nutriscore_score", # Ajout des 4 dernières colonnes pour la prédiction
+    "nova_group",
+    "additives_n",
+    "completeness",
 ]
 
 NUTRIENTS = [
@@ -47,9 +51,7 @@ FOOD_GROUPS = [
 NUTRISCORE_GRADES = ["a", "b", "c", "d", "e"]
 
 
-# ---------------------------------------------------------------------------
 # Extraction
-# ---------------------------------------------------------------------------
 
 def get_100g(nutrients, name):
     """Renvoie la valeur pour 100 g du nutriment `name`, ou NaN s'il est absent."""
@@ -96,9 +98,7 @@ def load_france(path):
     return df_fr.drop(columns=["nutriments", "countries_tags", "food_groups_tags"])
 
 
-# ---------------------------------------------------------------------------
 # Rapports
-# ---------------------------------------------------------------------------
 
 def print_tp1_report(df):
     """Affiche les réponses aux cinq questions du TP1."""
@@ -145,9 +145,7 @@ def print_profiling_report(df):
     print(f"Produits sans rayon : {df['food_group'].isna().sum():,} ({df['food_group'].isna().mean() * 100:.1f} %)")
 
 
-# ---------------------------------------------------------------------------
 # Périmètre
-# ---------------------------------------------------------------------------
 
 def filter_perimeter(df):
     """Garde les produits des rayons retenus qui ont un code, un nom et une énergie."""
